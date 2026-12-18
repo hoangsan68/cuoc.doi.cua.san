@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LY VU HOANG SAN | Hành trình & Thành tựu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --card-bg: #15151e;
+      --gold: #d4af37;
+      --pink: #e899a8;
+      --text: #f3f3f6;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #1d1424 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    header {
+      text-align: center;
+      padding: 80px 20px 50px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      letter-spacing: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--pink), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+    .bio {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 26px;
+      flex-wrap: wrap;
+    }
+    button {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 10px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: all 0.25s ease;
+    }
+    button:hover {
+      background: var(--gold);
+      color: #0b0b0f;
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.4);
+    }
+    button.active {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #0b0b0f;
+      font-weight: 600;
+    }
+    main {
+      max-width: 1050px;
+      margin: 50px auto;
+      padding: 0 20px 80px;
+    }
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 32px;
+      letter-spacing: 2px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 24px;
+      position: relative;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(232, 153, 168, 0.5);
+    }
+    .date {
+      font-size: 0.8rem;
+      color: var(--pink);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .delete-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      border-color: #ef4444;
+      color: #ef4444;
+      display: none;
+    }
+    body.editing .delete-btn { display: inline-block; }
+    body.editing [contenteditable="true"] {
+      outline: 1px dashed var(--gold);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #666;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="editable">LY VU HOANG SAN</h1>
+    <p class="bio editable">Tên thật: Nguyễn Thị Ngọc Ánh • Sinh ngày 08/06/2006 • Quê Quảng Bình. Nơi lưu giữ hành trình, dấu ấn và những thành tựu của bản thân.</p>
+    <div class="controls">
+      <button id="editToggle" onclick="toggleEdit()">✏️ Bật sửa trực tiếp</button>
+      <button onclick="addCard()">+ Thêm sự kiện / giải thưởng</button>
+    </div>
+  </header>
+
+  <main>
+    <h2 class="section-title">SỰ KIỆN & GIẢI THƯỞNG</h2>
+    <div class="grid" id="grid">
+      <div class="card">
+        <button class="delete-btn" onclick="this.parentElement.remove(); saveData();">Xóa</button>
+        <span class="date editable">2026</span>
+        <h3 class="editable">Cột mốc đáng nhớ</h3>
+        <p class="editable">Bấm nút "Bật sửa trực tiếp" ở trên để gõ nội dung giải thưởng hoặc sự kiện của bạn vào đây.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2026 LY VU HOANG SAN — Hành trình & Thành tựu</footer>
+
+  <script>
+    let editing = false;
+    function toggleEdit() {
+      editing = !editing;
+      document.body.classList.toggle('editing', editing);
+      document.getElementById('editToggle').classList.toggle('active', editing);
+      document.getElementById('editToggle').innerText = editing ? '✅ Lưu & Tắt sửa' : '✏️ Bật sửa trực tiếp';
+      document.querySelectorAll('.editable').forEach(el => el.contentEditable = editing);
+      if (!editing) saveData();
+    }
+    function addCard() {
+      const grid = document.getElementById('grid');
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <button class="delete-btn" onclick="this.parentElement.remove(); saveData();">Xóa</button>
+        <span class="date editable" contenteditable="${editing}">Thời gian</span>
+        <h3 class="editable" contenteditable="${editing}">Tên sự kiện / giải thưởng</h3>
+        <p class="editable" contenteditable="${editing}">Mô tả ngắn gọn về kỷ niệm hoặc thành tích này.</p>
+      `;
+      grid.prepend(card);
+      saveData();
+    }
+    function saveData() {
+      localStorage.setItem('san_portfolio_data', document.body.innerHTML);
+    }
+  </script>
+</body>
+</html>
