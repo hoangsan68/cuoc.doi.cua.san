@@ -4,127 +4,119 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LY VU HOANG SAN | Hành trình & Thành tựu</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@600;700&family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0b0f;
-      --card-bg: #15151e;
-      --gold: #d4af37;
-      --pink: #e899a8;
-      --text: #f3f3f6;
-      --muted: #a1a1aa;
+      --bg: #070607;
+      --bg-soft: #110d0f;
+      --card-bg: #141013;
+      --rose: #e49aa5;
+      --rose-deep: #b45d6c;
+      --gold: #edd5cf;
+      --gold-accent: #d4af37;
+      --text: #f7ecee;
+      --muted: #b8a3a7;
+      --border: rgba(228, 154, 165, 0.28);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background: var(--bg);
+      background: radial-gradient(circle at top right, #1f1116 0%, var(--bg) 48%, #050405 100%);
       color: var(--text);
       font-family: 'Montserrat', sans-serif;
       min-height: 100vh;
       line-height: 1.6;
+      overflow-x: hidden;
     }
-    header {
-      text-align: center;
-      padding: 60px 20px 40px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-    .avatar-wrap {
-      width: 130px;
-      height: 130px;
-      margin: 0 auto 14px;
-    }
-    .avatar-img {
-      width: 130px;
-      height: 130px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--gold);
-      display: none;
-    }
-    .avatar-placeholder {
-      width: 130px;
-      height: 130px;
-      border-radius: 50%;
-      border: 2px dashed var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      background: var(--card-bg);
-      padding: 10px;
-    }
-    .upload-avatar-btn {
-      display: none;
-      margin-bottom: 16px;
-      padding: 5px 14px;
-      font-size: 0.8rem;
-    }
-    body.editing .upload-avatar-btn { display: inline-block; }
 
-    h1 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(2rem, 5vw, 3.4rem);
-      letter-spacing: 3px;
-      color: var(--gold);
-      margin-bottom: 14px;
-    }
-    .bio {
-      max-width: 650px;
-      margin: 0 auto;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-    .controls {
+    /* Thanh menu dính trên cùng (kiểu SMC) */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
       display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 24px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 6%;
+      background: rgba(7, 6, 7, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--rose), var(--gold-accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
       flex-wrap: wrap;
     }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--rose); }
+
+    /* Nút bấm */
     button {
       background: transparent;
-      border: 1px solid var(--gold);
+      border: 1px solid var(--rose);
       color: var(--gold);
       padding: 9px 18px;
       border-radius: 30px;
       cursor: pointer;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
+      transition: all 0.25s ease;
     }
     button:hover {
-      background: var(--gold);
-      color: #0b0b0f;
-    }
-    button.active {
-      background: var(--pink);
-      border-color: var(--pink);
-      color: #0b0b0f;
+      background: linear-gradient(135deg, var(--rose-deep), var(--rose));
+      color: #070607;
+      border-color: transparent;
       font-weight: 600;
     }
+    button.active {
+      background: linear-gradient(135deg, var(--rose-deep), var(--rose));
+      color: #070607;
+      border-color: transparent;
+      font-weight: 700;
+    }
     .reset-btn {
-      border-color: #9ca3af;
-      color: #d1d5db;
+      border-color: rgba(255,255,255,0.22);
+      color: var(--muted);
     }
 
-    /* Thanh công cụ kiểu Word */
+    /* Thanh công cụ sửa trực tiếp kiểu Word */
     .style-toolbar {
       display: none;
       position: sticky;
-      top: 10px;
-      z-index: 999;
-      max-width: 1020px;
-      margin: 22px auto 0;
-      padding: 14px 18px;
-      background: #15151e;
-      border: 1px solid var(--gold);
+      top: 64px;
+      z-index: 899;
+      max-width: 1080px;
+      margin: 12px auto 0;
+      padding: 12px 18px;
+      background: rgba(20, 16, 19, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--rose);
       border-radius: 14px;
       gap: 10px;
       flex-wrap: wrap;
       justify-content: center;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
     }
     body.editing .style-toolbar { display: flex; }
-
     .toolbar-row {
       display: flex;
       gap: 8px;
@@ -134,345 +126,308 @@
       width: 100%;
     }
     .toolbar-label {
-      font-size: 0.78rem;
-      color: var(--pink);
+      font-size: 0.76rem;
+      color: var(--rose);
       font-weight: 600;
     }
     .tb-btn {
       padding: 5px 10px;
       border-radius: 8px;
-      font-size: 0.85rem;
-      border: 1px solid rgba(255,255,255,0.25);
-      color: #fff;
-      background: #232333;
-      min-width: 34px;
+      font-size: 0.82rem;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: #21181c;
+      min-width: 32px;
     }
     .tool-group {
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.82rem;
-      color: #fff;
+      font-size: 0.78rem;
+      color: var(--text);
     }
     .tool-group input[type="color"] {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border: none;
       background: transparent;
       cursor: pointer;
     }
     .tool-group select {
-      background: #232333;
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.25);
+      background: #21181c;
+      color: var(--text);
+      border: 1px solid var(--border);
       padding: 5px 8px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
     }
 
-    main {
-      max-width: 1050px;
-      margin: 45px auto;
-      padding: 0 20px 80px;
+    /* Phần Hero chia 2 cột kiểu SMC */
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 70px 6% 60px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      font-size: 0.82rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 12px;
+    }
+    .hero-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.2rem, 6vw, 5.2rem);
+      font-weight: 400;
+      line-height: 1.15;
+      background: linear-gradient(90deg, var(--gold), var(--rose), #f7d9de, var(--rose-deep));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(228, 154, 165, 0.25));
+      margin-bottom: 10px;
+    }
+    .hero-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+      letter-spacing: 4px;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    .hero-bio {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Khung ảnh đại diện bên phải */
+    .hero-frame {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px;
+      background: linear-gradient(145deg, rgba(228,154,165,0.08), rgba(7,6,7,0.9));
+      box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+      text-align: center;
+    }
+    .avatar-img {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: none;
+    }
+    .avatar-placeholder {
+      width: 100%;
+      height: 390px;
+      border-radius: 14px;
+      border: 1px dashed var(--rose);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: var(--card-bg);
+      padding: 20px;
+    }
+    .upload-avatar-btn {
+      display: none;
+      margin-top: 12px;
+    }
+    body.editing .upload-avatar-btn { display: inline-block; }
+
+    /* Dải chữ chạy ngang (Marquee kiểu SMC) */
+    .marquee {
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      background: rgba(20, 16, 19, 0.7);
+      margin-bottom: 60px;
+    }
+    .marquee-track {
+      display: inline-block;
+      animation: scrollText 24s linear infinite;
+      font-family: 'Cinzel', serif;
+      font-size: 0.92rem;
+      letter-spacing: 3px;
+      color: var(--rose);
+    }
+    @keyframes scrollText {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Phần Giới thiệu + 4 ô thế mạnh 2x2 */
+    .section {
+      max-width: 1180px;
+      margin: 0 auto 80px;
+      padding: 0 6%;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+    .section-tag {
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--rose);
     }
     .section-title {
       font-family: 'Cinzel', serif;
-      font-size: 1.6rem;
+      font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+      letter-spacing: 3px;
       color: var(--gold);
-      text-align: center;
-      margin-bottom: 32px;
-      letter-spacing: 2px;
+      margin-top: 6px;
     }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .value-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .value-box:hover {
+      transform: translateY(-4px);
+      border-color: var(--rose);
+    }
+    .value-num {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      color: var(--rose);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .value-box h3 {
+      font-size: 1.05rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .value-box p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Lưới Sự kiện & Giải thưởng đánh số lớn + nhiều ảnh */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 26px;
     }
     .card {
       background: var(--card-bg);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
       position: relative;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
     }
-    .card-img {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-      border-radius: 10px;
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--rose);
+    }
+    .card-index {
+      font-family: 'Cinzel', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: rgba(228, 154, 165, 0.25);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .card-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 8px;
       margin-bottom: 14px;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 120px;
+      background: #0a0809;
+      border: 1px solid rgba(228,154,165,0.2);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .remove-img-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(7,6,7,0.85);
+      border: 1px solid #ef4444;
+      color: #fff;
+      font-size: 0.75rem;
+      line-height: 1;
       display: none;
+    }
+    body.editing .remove-img-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .card-actions {
       display: none;
       gap: 8px;
       margin-bottom: 12px;
+      flex-wrap: wrap;
     }
     body.editing .card-actions { display: flex; }
     .img-btn {
-      padding: 4px 10px;
+      padding: 5px 12px;
       font-size: 0.76rem;
-      border-color: var(--pink);
-      color: var(--pink);
+      border-color: var(--rose);
+      color: var(--rose);
     }
     .delete-btn {
-      padding: 4px 10px;
+      padding: 5px 12px;
       font-size: 0.76rem;
       border-color: #ef4444;
       color: #ef4444;
     }
     .date {
-      font-size: 0.8rem;
-      color: var(--pink);
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      color: var(--rose);
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       display: block;
     }
     .card h3 {
       font-size: 1.2rem;
-      margin-bottom: 10px;
-      color: var(--text);
+      color: var(--gold);
+      margin-bottom: 8px;
     }
     .card p {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--muted);
     }
+
     body.editing [contenteditable="true"] {
-      outline: 1px dashed rgba(212, 175, 55, 0.7);
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-    footer {
-      text-align: center;
-      padding: 24px;
-      color: var(--muted);
-      font-size: 0.85rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="avatar-wrap">
-      <img id="avatarImg" class="avatar-img" alt="Avatar" />
-      <div id="avatarPlaceholder" class="avatar-placeholder">Chưa có ảnh đại diện</div>
-    </div>
-    <button class="upload-avatar-btn" onclick="document.getElementById('avatarInput').click()">🖼️ Đổi ảnh đại diện</button>
-    <input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="handleAvatarChange(event)" />
-
-    <h1 class="editable" id="siteTitle">LY VU HOANG SAN</h1>
-    <p class="bio editable" id="siteBio">Tên thật: Nguyễn Thị Ngọc Ánh • Sinh ngày 08/06/2006 • Quê Quảng Bình. Nơi lưu giữ hành trình, dấu ấn và những thành tựu của bản thân.</p>
-
-    <div class="controls">
-      <button id="editToggle" onclick="toggleEdit()">✏️ Bật sửa trực tiếp</button>
-      <button onclick="addCard()">+ Thêm sự kiện / giải thưởng</button>
-      <button class="reset-btn" onclick="resetAll()">↺ Đặt lại mặc định</button>
-    </div>
-
-    <div class="style-toolbar">
-      <div class="toolbar-row">
-        <span class="toolbar-label">Sửa dòng đang bôi đen:</span>
-        <button class="tb-btn" onmousedown="event.preventDefault(); exec('bold')"><b>B</b></button>
-        <button class="tb-btn" onmousedown="event.preventDefault(); exec('italic')"><i>I</i></button>
-        <button class="tb-btn" onmousedown="event.preventDefault(); exec('underline')"><u>U</u></button>
-        <button class="tb-btn" onmousedown="event.preventDefault(); exec('justifyLeft')">⬅</button>
-        <button class="tb-btn" onmousedown="event.preventDefault(); exec('justifyCenter')">⬌</button>
-        <button class="tb-btn" onmousedown="event.preventDefault(); exec('justifyRight')">➡</button>
-        <label class="tool-group">
-          Màu chữ: <input type="color" value="#ffffff" onchange="exec('foreColor', this.value)">
-        </label>
-        <label class="tool-group">
-          Font:
-          <select onchange="exec('fontName', this.value)">
-            <option value="Montserrat">Montserrat</option>
-            <option value="Cinzel">Cinzel</option>
-            <option value="Playfair Display">Playfair Display</option>
-            <option value="Dancing Script">Dancing Script</option>
-            <option value="Cormorant Garamond">Cormorant Garamond</option>
-            <option value="Roboto">Roboto</option>
-          </select>
-        </label>
-        <label class="tool-group">
-          Cỡ:
-          <select onchange="exec('fontSize', this.value)">
-            <option value="2">Nhỏ</option>
-            <option value="3" selected>Vừa</option>
-            <option value="4">Lớn</option>
-            <option value="5">Rất lớn</option>
-            <option value="6">Tiêu đề</option>
-          </select>
-        </label>
-      </div>
-      <div class="toolbar-row">
-        <span class="toolbar-label">Màu chung toàn web:</span>
-        <label class="tool-group">Nền: <input type="color" id="pickBg" value="#0b0b0f" oninput="updateStyle('--bg', this.value)"></label>
-        <label class="tool-group">Thẻ: <input type="color" id="pickCard" value="#15151e" oninput="updateStyle('--card-bg', this.value)"></label>
-        <label class="tool-group">Nhấn 1: <input type="color" id="pickGold" value="#d4af37" oninput="updateStyle('--gold', this.value)"></label>
-        <label class="tool-group">Nhấn 2: <input type="color" id="pickPink" value="#e899a8" oninput="updateStyle('--pink', this.value)"></label>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <h2 class="section-title editable" id="sectionTitle">SỰ KIỆN & GIẢI THƯỞNG</h2>
-    <div class="grid" id="grid">
-      <div class="card">
-        <div class="card-actions">
-          <button class="img-btn" onclick="triggerCardImg(this)">🖼️ Chọn ảnh</button>
-          <button class="delete-btn" onclick="this.closest('.card').remove(); saveData();">Xóa thẻ</button>
-        </div>
-        <img class="card-img" alt="Ảnh sự kiện" />
-        <span class="date editable">2026</span>
-        <h3 class="editable">Cột mốc đáng nhớ</h3>
-        <p class="editable">Bấm nút "Bật sửa trực tiếp" để chọn ảnh từ máy tính, thêm thẻ mới hoặc bôi đen chữ để đổi màu/font.</p>
-      </div>
-    </div>
-  </main>
-
-  <footer class="editable" id="siteFooter">© 2026 LY VU HOANG SAN — Hành trình & Thành tựu</footer>
-
-  <input type="file" id="cardImgInput" accept="image/*" style="display:none" onchange="handleCardImgChange(event)" />
-
-  <script>
-    let editing = false;
-    let activeCardForImg = null;
-    const STORAGE_KEY = 'san_portfolio_v5';
-
-    function exec(command, value = null) {
-      document.execCommand(command, false, value);
-      saveData();
-    }
-
-    function updateStyle(varName, value) {
-      document.documentElement.style.setProperty(varName, value);
-      saveData();
-    }
-
-    function toggleEdit() {
-      editing = !editing;
-      document.body.classList.toggle('editing', editing);
-      const btn = document.getElementById('editToggle');
-      btn.classList.toggle('active', editing);
-      btn.innerText = editing ? '✅ Lưu & Tắt sửa' : '✏️ Bật sửa trực tiếp';
-      document.querySelectorAll('.editable').forEach(el => {
-        el.contentEditable = editing;
-      });
-      if (!editing) saveData();
-    }
-
-    function handleAvatarChange(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = document.getElementById('avatarImg');
-        img.src = e.target.result;
-        img.style.display = 'block';
-        document.getElementById('avatarPlaceholder').style.display = 'none';
-        saveData();
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function triggerCardImg(btn) {
-      activeCardForImg = btn.closest('.card');
-      const input = document.getElementById('cardImgInput');
-      input.value = '';
-      input.click();
-    }
-
-    function handleCardImgChange(event) {
-      const file = event.target.files[0];
-      if (!file || !activeCardForImg) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = activeCardForImg.querySelector('.card-img');
-        img.src = e.target.result;
-        img.style.display = 'block';
-        saveData();
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function addCard() {
-      const grid = document.getElementById('grid');
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.innerHTML = `
-        <div class="card-actions">
-          <button class="img-btn" onclick="triggerCardImg(this)">🖼️ Chọn ảnh</button>
-          <button class="delete-btn" onclick="this.closest('.card').remove(); saveData();">Xóa thẻ</button>
-        </div>
-        <img class="card-img" alt="Ảnh sự kiện" />
-        <span class="date editable" contenteditable="${editing}">Thời gian</span>
-        <h3 class="editable" contenteditable="${editing}">Tên sự kiện / giải thưởng</h3>
-        <p class="editable" contenteditable="${editing}">Mô tả ngắn gọn về kỷ niệm hoặc thành tích này.</p>
-      `;
-      grid.prepend(card);
-      saveData();
-    }
-
-    function saveData() {
-      try {
-        const data = {
-          avatar: document.getElementById('avatarImg').src || '',
-          hasAvatar: document.getElementById('avatarImg').style.display === 'block',
-          title: document.getElementById('siteTitle').innerHTML,
-          bio: document.getElementById('siteBio').innerHTML,
-          sectionTitle: document.getElementById('sectionTitle').innerHTML,
-          footer: document.getElementById('siteFooter').innerHTML,
-          grid: document.getElementById('grid').innerHTML,
-          styles: {
-            '--bg': document.getElementById('pickBg').value,
-            '--card-bg': document.getElementById('pickCard').value,
-            '--gold': document.getElementById('pickGold').value,
-            '--pink': document.getElementById('pickPink').value
-          }
-        };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      } catch (err) {
-        alert('Ảnh hơi nặng nên bộ nhớ trình duyệt đã đầy! Bạn hãy dùng ảnh nhẹ hơn (dưới 1MB) nhé.');
-      }
-    }
-
-    function loadData() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const data = JSON.parse(raw);
-        if (data.hasAvatar && data.avatar) {
-          const img = document.getElementById('avatarImg');
-          img.src = data.avatar;
-          img.style.display = 'block';
-          document.getElementById('avatarPlaceholder').style.display = 'none';
-        }
-        if (data.title) document.getElementById('siteTitle').innerHTML = data.title;
-        if (data.bio) document.getElementById('siteBio').innerHTML = data.bio;
-        if (data.sectionTitle) document.getElementById('sectionTitle').innerHTML = data.sectionTitle;
-        if (data.footer) document.getElementById('siteFooter').innerHTML = data.footer;
-        if (data.grid) document.getElementById('grid').innerHTML = data.grid;
-        if (data.styles) {
-          Object.entries(data.styles).forEach(([k, v]) => {
-            document.documentElement.style.setProperty(k, v);
-          });
-          document.getElementById('pickBg').value = data.styles['--bg'] || '#0b0b0f';
-          document.getElementById('pickCard').value = data.styles['--card-bg'] || '#15151e';
-          document.getElementById('pickGold').value = data.styles['--gold'] || '#d4af37';
-          document.getElementById('pickPink').value = data.styles['--pink'] || '#e899a8';
-        }
-      } catch (e) {
-        localStorage.removeItem(STORAGE_KEY);
-      }
-    }
-
-    function resetAll() {
-      if (confirm('Bạn có chắc muốn xóa các chỉnh sửa tạm và đưa web về giao diện mặc định ban đầu?')) {
-        localStorage.removeItem(STORAGE_KEY);
-        location.reload();
-      }
-    }
-
-    loadData();
-  </script>
-</body>
-</html>
+      outline: 1px dashed rgba(228, 154, 165,
