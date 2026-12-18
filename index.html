@@ -93,6 +93,15 @@
       border-color: rgba(255,255,255,0.25);
       color: var(--muted);
     }
+    .export-btn {
+      border-color: #d4af37;
+      color: #f3e09f;
+      font-weight: 600;
+    }
+    .export-btn:hover {
+      background: linear-gradient(135deg, #b88a1e, #f3e09f);
+      color: #070607;
+    }
 
     .style-toolbar {
       display: none;
@@ -503,7 +512,6 @@
       border-radius: 4px;
     }
 
-    /* Phóng to ảnh toàn màn hình (Lightbox) */
     img { cursor: zoom-in; }
     .lightbox {
       display: none;
@@ -616,6 +624,7 @@
         <option value="6">Tiêu đề</option>
       </select>
     </label>
+    <button class="export-btn" onclick="exportFullHtml()" title="Tải về file index.html đã đóng cứng toàn bộ chữ và ảnh để up lên GitHub">💾 Xuất file index.html</button>
     <button class="reset-btn" onclick="resetAll()">↺ Đặt lại</button>
   </div>
 
@@ -734,7 +743,6 @@
 
   <footer class="editable" id="siteFooter">© 2026 LY VU HOANG SAN — Hành trình & Thành tựu</footer>
 
-  <!-- Khung phóng to ảnh toàn màn hình -->
   <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
     <button class="lightbox-close" onclick="closeLightbox()" title="Đóng">×</button>
     <img id="lightboxImg" src="" alt="Xem ảnh lớn" />
@@ -1013,6 +1021,32 @@
       applyLimits();
     }
 
+    // Xuất toàn bộ trang web hiện tại (đã đóng cứng chữ, màu, font, ảnh) thành file index.html
+    function exportFullHtml() {
+      saveData();
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector('body').classList.remove('editing', 'tab-mode');
+      clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+      const editBtn = clone.querySelector('#editToggle');
+      if (editBtn) {
+        editBtn.classList.remove('active');
+        editBtn.innerText = '✏️ Bật sửa trực tiếp';
+      }
+      const lb = clone.querySelector('#lightbox');
+      if (lb) lb.classList.remove('open');
+
+      const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
     function resetAll() {
       if (confirm('Bạn có chắc muốn đưa trang web về giao diện mặc định ban đầu?')) {
         localStorage.removeItem(STORAGE_KEY);
@@ -1020,7 +1054,6 @@
       }
     }
 
-    // Phóng to bất kỳ ảnh nào khi bấm vào (lúc không ở chế độ sửa)
     document.addEventListener('click', function(e) {
       if (e.target.tagName === 'IMG' && e.target.id !== 'lightboxImg' && !editing) {
         const src = e.target.getAttribute('src');
