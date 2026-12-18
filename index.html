@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LY VU HOANG SAN | Hành trình & Thành tựu</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <!-- Nạp 12 font Google hỗ trợ tiếng Việt đẹp -->
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Be+Vietnam+Pro:wght@300;400;600;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&family=Merriweather:wght@400;700&family=Montserrat:wght@300;400;600;700&family=Pacifico&family=Playfair+Display:ital,wght@0,600;1,600&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #070607;
-      --bg-soft: #110d0f;
       --card-bg: #141013;
       --rose: #e49aa5;
       --rose-deep: #b45d6c;
@@ -29,7 +29,6 @@
       overflow-x: hidden;
     }
 
-    /* Thanh menu dính trên cùng (kiểu SMC) */
     nav {
       position: sticky;
       top: 0;
@@ -38,7 +37,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 14px 6%;
-      background: rgba(7, 6, 7, 0.88);
+      background: rgba(7, 6, 7, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
@@ -48,9 +47,7 @@
       font-family: 'Cinzel', serif;
       font-size: 1.15rem;
       letter-spacing: 3px;
-      background: linear-gradient(90deg, var(--gold), var(--rose), var(--gold-accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--gold);
       font-weight: 700;
     }
     .nav-links {
@@ -65,11 +62,9 @@
       font-size: 0.85rem;
       letter-spacing: 1px;
       text-transform: uppercase;
-      transition: color 0.2s;
     }
     .nav-links a:hover { color: var(--rose); }
 
-    /* Nút bấm */
     button {
       background: transparent;
       border: 1px solid var(--rose);
@@ -79,61 +74,43 @@
       cursor: pointer;
       font-family: inherit;
       font-size: 0.84rem;
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
     }
-    button:hover {
+    button:hover, button.active {
       background: linear-gradient(135deg, var(--rose-deep), var(--rose));
       color: #070607;
       border-color: transparent;
       font-weight: 600;
     }
-    button.active {
-      background: linear-gradient(135deg, var(--rose-deep), var(--rose));
-      color: #070607;
-      border-color: transparent;
-      font-weight: 700;
-    }
     .reset-btn {
-      border-color: rgba(255,255,255,0.22);
+      border-color: rgba(255,255,255,0.25);
       color: var(--muted);
     }
 
-    /* Thanh công cụ sửa trực tiếp kiểu Word */
+    /* Thanh công cụ kiểu Word */
     .style-toolbar {
       display: none;
       position: sticky;
       top: 64px;
       z-index: 899;
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 12px auto 0;
-      padding: 12px 18px;
+      padding: 12px 16px;
       background: rgba(20, 16, 19, 0.96);
       backdrop-filter: blur(10px);
       border: 1px solid var(--rose);
       border-radius: 14px;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
-    }
-    body.editing .style-toolbar { display: flex; }
-    .toolbar-row {
-      display: flex;
       gap: 8px;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      width: 100%;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
     }
-    .toolbar-label {
-      font-size: 0.76rem;
-      color: var(--rose);
-      font-weight: 600;
-    }
+    body.editing .style-toolbar { display: flex; }
     .tb-btn {
       padding: 5px 10px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       border: 1px solid var(--border);
       color: var(--text);
       background: #21181c;
@@ -145,10 +122,14 @@
       gap: 6px;
       font-size: 0.78rem;
       color: var(--text);
+      background: #21181c;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
     }
     .tool-group input[type="color"] {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 24px;
       border: none;
       background: transparent;
       cursor: pointer;
@@ -156,13 +137,13 @@
     .tool-group select {
       background: #21181c;
       color: var(--text);
-      border: 1px solid var(--border);
-      padding: 5px 8px;
-      border-radius: 8px;
-      font-size: 0.78rem;
+      border: none;
+      font-size: 0.8rem;
+      cursor: pointer;
+      outline: none;
     }
 
-    /* Phần Hero chia 2 cột kiểu SMC */
+    /* Hero 2 cột */
     .hero {
       max-width: 1180px;
       margin: 0 auto;
@@ -181,13 +162,11 @@
     }
     .hero-script {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(3.2rem, 6vw, 5.2rem);
+      font-size: clamp(3.4rem, 6vw, 5.4rem);
       font-weight: 400;
       line-height: 1.15;
-      background: linear-gradient(90deg, var(--gold), var(--rose), #f7d9de, var(--rose-deep));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 18px rgba(228, 154, 165, 0.25));
+      color: var(--rose);
+      text-shadow: 0 0 18px rgba(228, 154, 165, 0.3);
       margin-bottom: 10px;
     }
     .hero-name {
@@ -209,14 +188,11 @@
       flex-wrap: wrap;
     }
 
-    /* Khung ảnh đại diện bên phải */
     .hero-frame {
-      position: relative;
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 14px;
       background: linear-gradient(145deg, rgba(228,154,165,0.08), rgba(7,6,7,0.9));
-      box-shadow: 0 20px 50px rgba(0,0,0,0.65);
       text-align: center;
     }
     .avatar-img {
@@ -245,7 +221,7 @@
     }
     body.editing .upload-avatar-btn { display: inline-block; }
 
-    /* Dải chữ chạy ngang (Marquee kiểu SMC) */
+    /* Marquee */
     .marquee {
       overflow: hidden;
       white-space: nowrap;
@@ -268,7 +244,6 @@
       to { transform: translateX(-50%); }
     }
 
-    /* Phần Giới thiệu + 4 ô thế mạnh 2x2 */
     .section {
       max-width: 1180px;
       margin: 0 auto 80px;
@@ -301,11 +276,6 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 24px;
-      transition: transform 0.25s, border-color 0.25s;
-    }
-    .value-box:hover {
-      transform: translateY(-4px);
-      border-color: var(--rose);
     }
     .value-num {
       font-family: 'Cinzel', serif;
@@ -314,17 +284,9 @@
       margin-bottom: 8px;
       display: block;
     }
-    .value-box h3 {
-      font-size: 1.05rem;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-    .value-box p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
+    .value-box h3 { color: var(--gold); margin-bottom: 6px; }
+    .value-box p { font-size: 0.88rem; color: var(--muted); }
 
-    /* Lưới Sự kiện & Giải thưởng đánh số lớn + nhiều ảnh */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -336,19 +298,13 @@
       border-radius: 18px;
       padding: 22px;
       position: relative;
-      overflow: hidden;
-      transition: transform 0.25s, border-color 0.25s;
-    }
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: var(--rose);
     }
     .card-index {
       font-family: 'Cinzel', serif;
       font-size: 2.2rem;
       font-weight: 700;
       line-height: 1;
-      color: rgba(228, 154, 165, 0.25);
+      color: rgba(228, 154, 165, 0.3);
       margin-bottom: 10px;
       display: block;
     }
@@ -384,7 +340,6 @@
       border: 1px solid #ef4444;
       color: #fff;
       font-size: 0.75rem;
-      line-height: 1;
       display: none;
     }
     body.editing .remove-img-btn {
@@ -399,35 +354,11 @@
       flex-wrap: wrap;
     }
     body.editing .card-actions { display: flex; }
-    .img-btn {
-      padding: 5px 12px;
-      font-size: 0.76rem;
-      border-color: var(--rose);
-      color: var(--rose);
-    }
-    .delete-btn {
-      padding: 5px 12px;
-      font-size: 0.76rem;
-      border-color: #ef4444;
-      color: #ef4444;
-    }
-    .date {
-      font-size: 0.78rem;
-      letter-spacing: 1.5px;
-      color: var(--rose);
-      text-transform: uppercase;
-      margin-bottom: 6px;
-      display: block;
-    }
-    .card h3 {
-      font-size: 1.2rem;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-    .card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
+    .img-btn { padding: 5px 12px; font-size: 0.76rem; }
+    .delete-btn { padding: 5px 12px; font-size: 0.76rem; border-color: #ef4444; color: #ef4444; }
+    .date { font-size: 0.78rem; letter-spacing: 1.5px; color: var(--rose); text-transform: uppercase; margin-bottom: 6px; display: block; }
+    .card h3 { font-size: 1.2rem; color: var(--gold); margin-bottom: 8px; }
+    .card p { font-size: 0.9rem; color: var(--muted); }
 
     body.editing [contenteditable="true"] {
       outline: 1px dashed rgba(228, 154, 165, 0.7);
@@ -451,7 +382,7 @@
 </head>
 <body>
   <nav>
-    <div class="nav-logo">HOANG SAN</div>
+    <div class="nav-logo editable" id="navLogo">HOANG SAN</div>
     <div class="nav-links">
       <a href="#gioi-thieu">Giới thiệu</a>
       <a href="#su-kien">Sự kiện & Giải thưởng</a>
@@ -459,43 +390,51 @@
     </div>
   </nav>
 
-  <!-- Thanh công cụ sửa từng dòng kiểu Word -->
+  <!-- Thanh công cụ đã fix lỗi giữ vùng chọn khi đổi màu + 12 font -->
   <div class="style-toolbar">
-    <div class="toolbar-row">
-      <span class="toolbar-label">Sửa dòng đang bôi đen:</span>
-      <button class="tb-btn" onmousedown="event.preventDefault(); exec('bold')"><b>B</b></button>
-      <button class="tb-btn" onmousedown="event.preventDefault(); exec('italic')"><i>I</i></button>
-      <button class="tb-btn" onmousedown="event.preventDefault(); exec('underline')"><u>U</u></button>
-      <button class="tb-btn" onmousedown="event.preventDefault(); exec('justifyLeft')">⬅</button>
-      <button class="tb-btn" onmousedown="event.preventDefault(); exec('justifyCenter')">⬌</button>
-      <button class="tb-btn" onmousedown="event.preventDefault(); exec('justifyRight')">➡</button>
-      <label class="tool-group">Màu chữ: <input type="color" value="#e49aa5" onchange="exec('foreColor', this.value)"></label>
-      <label class="tool-group">
-        Font:
-        <select onchange="exec('fontName', this.value)">
-          <option value="Montserrat">Montserrat</option>
-          <option value="Cinzel">Cinzel</option>
-          <option value="Great Vibes">Great Vibes</option>
-          <option value="Playfair Display">Playfair Display</option>
-          <option value="Dancing Script">Dancing Script</option>
-          <option value="Cormorant Garamond">Cormorant Garamond</option>
-        </select>
-      </label>
-      <label class="tool-group">
-        Cỡ:
-        <select onchange="exec('fontSize', this.value)">
-          <option value="2">Nhỏ</option>
-          <option value="3" selected>Vừa</option>
-          <option value="4">Lớn</option>
-          <option value="5">Rất lớn</option>
-          <option value="6">Tiêu đề</option>
-        </select>
-      </label>
-      <button class="reset-btn" onclick="resetAll()">↺ Đặt lại mặc định</button>
-    </div>
+    <button class="tb-btn" onmousedown="event.preventDefault(); exec('bold')"><b>B</b></button>
+    <button class="tb-btn" onmousedown="event.preventDefault(); exec('italic')"><i>I</i></button>
+    <button class="tb-btn" onmousedown="event.preventDefault(); exec('underline')"><u>U</u></button>
+    <button class="tb-btn" onmousedown="event.preventDefault(); exec('justifyLeft')">⬅</button>
+    <button class="tb-btn" onmousedown="event.preventDefault(); exec('justifyCenter')">⬌</button>
+    <button class="tb-btn" onmousedown="event.preventDefault(); exec('justifyRight')">➡</button>
+
+    <label class="tool-group">
+      Màu chữ:
+      <input type="color" id="colorPicker" value="#e49aa5" onmousedown="saveSelection()" oninput="applyColor(this.value)" onchange="applyColor(this.value)">
+    </label>
+
+    <label class="tool-group">
+      Font:
+      <select onmousedown="saveSelection()" onchange="applyFont(this.value)">
+        <option value="Montserrat">Montserrat (Hiện đại)</option>
+        <option value="Be Vietnam Pro">Be Vietnam Pro (Sạch đẹp)</option>
+        <option value="Quicksand">Quicksand (Tròn mềm)</option>
+        <option value="Cinzel">Cinzel (Quý tộc)</option>
+        <option value="Playfair Display">Playfair Display (Tạp chí)</option>
+        <option value="Cormorant Garamond">Cormorant Garamond (Cổ điển)</option>
+        <option value="Lora">Lora (Nhẹ nhàng)</option>
+        <option value="Merriweather">Merriweather (Trang trọng)</option>
+        <option value="Great Vibes">Great Vibes (Chữ ký sang)</option>
+        <option value="Dancing Script">Dancing Script (Viết tay)</option>
+        <option value="Alex Brush">Alex Brush (Nghệ thuật)</option>
+        <option value="Pacifico">Pacifico (Nổi bật)</option>
+      </select>
+    </label>
+
+    <label class="tool-group">
+      Cỡ:
+      <select onmousedown="saveSelection()" onchange="restoreSelection(); exec('fontSize', this.value)">
+        <option value="2">Nhỏ</option>
+        <option value="3" selected>Vừa</option>
+        <option value="4">Lớn</option>
+        <option value="5">Rất lớn</option>
+        <option value="6">Tiêu đề</option>
+      </select>
+    </label>
+    <button class="reset-btn" onclick="resetAll()">↺ Đặt lại</button>
   </div>
 
-  <!-- Hero 2 cột -->
   <section class="hero">
     <div>
       <div class="hero-eyebrow editable" id="heroEyebrow">✦ PERSONAL PORTFOLIO • 2026 ✦</div>
@@ -515,7 +454,6 @@
     </div>
   </section>
 
-  <!-- Dải chữ chạy ngang -->
   <div class="marquee">
     <div class="marquee-track">
       ✦ LY VU HOANG SAN ✦ HÀNH TRÌNH & THÀNH TỰU ✦ KỶ NIỆM & DẤU ẤN ✦ LY VU HOANG SAN ✦ HÀNH TRÌNH & THÀNH TỰU ✦ KỶ NIỆM & DẤU ẤN &nbsp;&nbsp;&nbsp;
@@ -523,37 +461,19 @@
     </div>
   </div>
 
-  <!-- 4 ô điểm nhấn kiểu SMC -->
   <section class="section" id="gioi-thieu">
     <div class="section-header">
       <div class="section-tag">Về bản thân</div>
       <h2 class="section-title editable" id="aboutTitle">DẤU ẤN & PHONG CÁCH</h2>
     </div>
     <div class="values-grid" id="valuesGrid">
-      <div class="value-box">
-        <span class="value-num">01</span>
-        <h3 class="editable">Sáng tạo</h3>
-        <p class="editable">Luôn tìm tòi những ý tưởng mới mẻ trong học tập, nội dung và cuộc sống.</p>
-      </div>
-      <div class="value-box">
-        <span class="value-num">02</span>
-        <h3 class="editable">Kiên trì</h3>
-        <p class="editable">Không ngại thử thách, bền bỉ theo đuổi mục tiêu đến cùng.</p>
-      </div>
-      <div class="value-box">
-        <span class="value-num">03</span>
-        <h3 class="editable">Kết nối</h3>
-        <p class="editable">Cởi mở, nhiệt huyết trong các hoạt động tập thể và câu lạc bộ.</p>
-      </div>
-      <div class="value-box">
-        <span class="value-num">04</span>
-        <h3 class="editable">Tỏa sáng</h3>
-        <p class="editable">Ghi lại từng cột mốc đáng tự hào theo cách riêng của chính mình.</p>
-      </div>
+      <div class="value-box"><span class="value-num">01</span><h3 class="editable">Sáng tạo</h3><p class="editable">Luôn tìm tòi những ý tưởng mới mẻ trong học tập, nội dung và cuộc sống.</p></div>
+      <div class="value-box"><span class="value-num">02</span><h3 class="editable">Kiên trì</h3><p class="editable">Không ngại thử thách, bền bỉ theo đuổi mục tiêu đến cùng.</p></div>
+      <div class="value-box"><span class="value-num">03</span><h3 class="editable">Kết nối</h3><p class="editable">Cởi mở, nhiệt huyết trong các hoạt động tập thể và câu lạc bộ.</p></div>
+      <div class="value-box"><span class="value-num">04</span><h3 class="editable">Tỏa sáng</h3><p class="editable">Ghi lại từng cột mốc đáng tự hào theo cách riêng của chính mình.</p></div>
     </div>
   </section>
 
-  <!-- Khu vực Sự kiện & Giải thưởng (nhiều ảnh trong từng thẻ) -->
   <section class="section" id="su-kien">
     <div class="section-header">
       <div class="section-tag">Bộ sưu tập</div>
@@ -569,22 +489,48 @@
         <div class="card-gallery"></div>
         <span class="date editable">2026</span>
         <h3 class="editable">Cột mốc đáng nhớ</h3>
-        <p class="editable">Bấm "Bật sửa trực tiếp" rồi bấm "Thêm nhiều ảnh" để tải album ảnh kỷ niệm vào đúng giải thưởng/sự kiện này.</p>
+        <p class="editable">Bấm "Bật sửa trực tiếp", bôi đen chữ để đổi màu/font tùy ý hoặc bấm "Thêm nhiều ảnh" để tải album kỷ niệm.</p>
       </div>
     </div>
   </section>
 
   <footer class="editable" id="siteFooter">© 2026 LY VU HOANG SAN — Hành trình & Thành tựu</footer>
-
   <input type="file" id="cardImgInput" accept="image/*" multiple style="display:none" onchange="handleCardImgChange(event)" />
 
   <script>
     let editing = false;
     let activeCardForImg = null;
-    const STORAGE_KEY = 'san_portfolio_rose_v7';
+    let savedRange = null;
+    const STORAGE_KEY = 'san_portfolio_rose_v8';
+
+    // Lưu & khôi phục vùng bôi đen để chọn màu / font không bị mất chọn
+    function saveSelection() {
+      const sel = window.getSelection();
+      if (sel.rangeCount > 0) savedRange = sel.getRangeAt(0).cloneRange();
+    }
+    function restoreSelection() {
+      if (!savedRange) return;
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(savedRange);
+    }
 
     function exec(command, value = null) {
       document.execCommand(command, false, value);
+      saveData();
+    }
+
+    function applyColor(color) {
+      restoreSelection();
+      document.execCommand('styleWithCSS', false, true);
+      document.execCommand('foreColor', false, color);
+      saveData();
+    }
+
+    function applyFont(fontName) {
+      restoreSelection();
+      document.execCommand('styleWithCSS', false, true);
+      document.execCommand('fontName', false, fontName);
       saveData();
     }
 
@@ -594,9 +540,7 @@
       const btn = document.getElementById('editToggle');
       btn.classList.toggle('active', editing);
       btn.innerText = editing ? '✅ Lưu & Tắt sửa' : '✏️ Bật sửa trực tiếp';
-      document.querySelectorAll('.editable').forEach(el => {
-        el.contentEditable = editing;
-      });
+      document.querySelectorAll('.editable').forEach(el => { el.contentEditable = editing; });
       if (!editing) saveData();
     }
 
@@ -607,14 +551,9 @@
           const img = new Image();
           img.onload = function() {
             const canvas = document.createElement('canvas');
-            let w = img.width;
-            let h = img.height;
-            if (w > maxWidth) {
-              h = Math.round((h * maxWidth) / w);
-              w = maxWidth;
-            }
-            canvas.width = w;
-            canvas.height = h;
+            let w = img.width, h = img.height;
+            if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+            canvas.width = w; canvas.height = h;
             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL('image/jpeg', quality));
           };
@@ -629,8 +568,7 @@
       if (!file) return;
       const dataUrl = await compressImage(file, 700, 0.8);
       const img = document.getElementById('avatarImg');
-      img.src = dataUrl;
-      img.style.display = 'block';
+      img.src = dataUrl; img.style.display = 'block';
       document.getElementById('avatarPlaceholder').style.display = 'none';
       saveData();
     }
@@ -638,8 +576,7 @@
     function triggerCardImg(btn) {
       activeCardForImg = btn.closest('.card');
       const input = document.getElementById('cardImgInput');
-      input.value = '';
-      input.click();
+      input.value = ''; input.click();
     }
 
     async function handleCardImgChange(event) {
@@ -650,10 +587,7 @@
         const dataUrl = await compressImage(file, 750, 0.7);
         const item = document.createElement('div');
         item.className = 'gallery-item';
-        item.innerHTML = `
-          <img src="${dataUrl}" alt="Ảnh sự kiện" />
-          <button class="remove-img-btn" onclick="this.parentElement.remove(); saveData();" title="Xóa ảnh">×</button>
-        `;
+        item.innerHTML = `<img src="${dataUrl}" alt="Ảnh sự kiện" /><button class="remove-img-btn" onclick="this.parentElement.remove(); saveData();" title="Xóa ảnh">×</button>`;
         gallery.appendChild(item);
       }
       saveData();
@@ -682,9 +616,10 @@
 
     function saveData() {
       try {
-        const data = {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
           avatar: document.getElementById('avatarImg').src || '',
           hasAvatar: document.getElementById('avatarImg').style.display === 'block',
+          navLogo: document.getElementById('navLogo').innerHTML,
           heroEyebrow: document.getElementById('heroEyebrow').innerHTML,
           heroScript: document.getElementById('heroScript').innerHTML,
           title: document.getElementById('siteTitle').innerHTML,
@@ -694,10 +629,9 @@
           sectionTitle: document.getElementById('sectionTitle').innerHTML,
           footer: document.getElementById('siteFooter').innerHTML,
           grid: document.getElementById('grid').innerHTML
-        };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }));
       } catch (err) {
-        alert('Bộ nhớ trình duyệt đã đầy do chèn quá nhiều ảnh! Bạn hãy xóa bớt ảnh cũ nhé.');
+        alert('Bộ nhớ trình duyệt đã đầy! Bạn hãy xóa bớt ảnh cũ nhé.');
       }
     }
 
@@ -705,25 +639,17 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
-        const data = JSON.parse(raw);
-        if (data.hasAvatar && data.avatar) {
+        const d = JSON.parse(raw);
+        if (d.hasAvatar && d.avatar) {
           const img = document.getElementById('avatarImg');
-          img.src = data.avatar;
-          img.style.display = 'block';
+          img.src = d.avatar; img.style.display = 'block';
           document.getElementById('avatarPlaceholder').style.display = 'none';
         }
-        if (data.heroEyebrow) document.getElementById('heroEyebrow').innerHTML = data.heroEyebrow;
-        if (data.heroScript) document.getElementById('heroScript').innerHTML = data.heroScript;
-        if (data.title) document.getElementById('siteTitle').innerHTML = data.title;
-        if (data.bio) document.getElementById('siteBio').innerHTML = data.bio;
-        if (data.aboutTitle) document.getElementById('aboutTitle').innerHTML = data.aboutTitle;
-        if (data.valuesGrid) document.getElementById('valuesGrid').innerHTML = data.valuesGrid;
-        if (data.sectionTitle) document.getElementById('sectionTitle').innerHTML = data.sectionTitle;
-        if (data.footer) document.getElementById('siteFooter').innerHTML = data.footer;
-        if (data.grid) document.getElementById('grid').innerHTML = data.grid;
-      } catch (e) {
-        localStorage.removeItem(STORAGE_KEY);
-      }
+        ['navLogo','heroEyebrow','heroScript','siteTitle','siteBio','aboutTitle','valuesGrid','sectionTitle','siteFooter','grid'].forEach(id => {
+          const key = id === 'siteTitle' ? 'title' : id === 'siteBio' ? 'bio' : id === 'siteFooter' ? 'footer' : id;
+          if (d[key]) document.getElementById(id).innerHTML = d[key];
+        });
+      } catch (e) { localStorage.removeItem(STORAGE_KEY); }
     }
 
     function resetAll() {
