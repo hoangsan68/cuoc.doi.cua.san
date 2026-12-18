@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LY VU HOANG SAN | Hành trình & Thành tựu</title>
-  <!-- Nạp 12 font Google hỗ trợ tiếng Việt đẹp -->
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Be+Vietnam+Pro:wght@300;400;600;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&family=Merriweather:wght@400;700&family=Montserrat:wght@300;400;600;700&family=Pacifico&family=Playfair+Display:ital,wght@0,600;1,600&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -37,7 +36,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 14px 6%;
-      background: rgba(7, 6, 7, 0.9);
+      background: rgba(7, 6, 7, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
@@ -49,31 +48,39 @@
       letter-spacing: 3px;
       color: var(--gold);
       font-weight: 700;
+      cursor: pointer;
     }
     .nav-links {
       display: flex;
-      gap: 20px;
+      gap: 16px;
       align-items: center;
       flex-wrap: wrap;
     }
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       letter-spacing: 1px;
       text-transform: uppercase;
+      transition: color 0.2s;
+      cursor: pointer;
+      padding-bottom: 3px;
+      border-bottom: 2px solid transparent;
     }
-    .nav-links a:hover { color: var(--rose); }
+    .nav-links a:hover, .nav-links a.active-tab {
+      color: var(--rose);
+      border-bottom-color: var(--rose);
+    }
 
     button {
       background: transparent;
       border: 1px solid var(--rose);
       color: var(--gold);
-      padding: 9px 18px;
+      padding: 8px 16px;
       border-radius: 30px;
       cursor: pointer;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       transition: all 0.2s ease;
     }
     button:hover, button.active {
@@ -87,7 +94,7 @@
       color: var(--muted);
     }
 
-    /* Thanh công cụ kiểu Word */
+    /* Thanh công cụ sửa trực tiếp */
     .style-toolbar {
       display: none;
       position: sticky;
@@ -142,6 +149,19 @@
       cursor: pointer;
       outline: none;
     }
+
+    /* Thanh quay lại khi đang xem riêng 1 tab */
+    .back-bar {
+      display: none;
+      max-width: 1180px;
+      margin: 24px auto 0;
+      padding: 0 6%;
+    }
+    body.tab-mode .back-bar { display: block; }
+    body.tab-mode .hero,
+    body.tab-mode .marquee { display: none; }
+    body.tab-mode .section { display: none; margin-top: 30px; }
+    body.tab-mode .section.tab-active { display: block; }
 
     /* Hero 2 cột */
     .hero {
@@ -251,7 +271,7 @@
     }
     .section-header {
       text-align: center;
-      margin-bottom: 42px;
+      margin-bottom: 32px;
     }
     .section-tag {
       font-size: 0.78rem;
@@ -266,6 +286,29 @@
       color: var(--gold);
       margin-top: 6px;
     }
+    .section-add-bar {
+      text-align: center;
+      margin-bottom: 24px;
+      display: none;
+    }
+    body.editing .section-add-bar { display: block; }
+
+    /* Nút Xem thêm / Thu gọn */
+    .see-more-wrap {
+      text-align: center;
+      margin-top: 28px;
+    }
+    .see-more-btn {
+      padding: 9px 26px;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      border-style: dashed;
+    }
+
+    /* Ẩn các thẻ vượt giới hạn ở trang tổng quan */
+    .hidden-preview { display: none !important; }
+
+    /* 4 ô điểm nhấn */
     .values-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -287,6 +330,117 @@
     .value-box h3 { color: var(--gold); margin-bottom: 6px; }
     .value-box p { font-size: 0.88rem; color: var(--muted); }
 
+    /* Mục Gia đình */
+    .family-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .family-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      position: relative;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .family-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--rose);
+    }
+    .family-photo-wrap {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--rose);
+      background: #0b080a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+    .family-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .family-role {
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .family-card h3 {
+      color: var(--gold);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+    .family-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Mục Khoảnh khắc */
+    .moments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 22px;
+    }
+    .moment-card {
+      background: #181316;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 12px 16px;
+      position: relative;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .moment-card:hover {
+      transform: translateY(-4px) rotate(-0.8deg);
+      border-color: var(--rose);
+    }
+    .moment-img-box {
+      width: 100%;
+      height: 220px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0a0809;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .moment-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .moment-caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.15rem;
+      color: var(--gold);
+      text-align: center;
+      min-height: 24px;
+    }
+    .moment-date {
+      font-size: 0.72rem;
+      color: var(--rose);
+      text-align: center;
+      margin-top: 4px;
+      display: block;
+      letter-spacing: 1px;
+    }
+
+    /* Mục Sự kiện & Giải thưởng */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -352,6 +506,7 @@
       gap: 8px;
       margin-bottom: 12px;
       flex-wrap: wrap;
+      justify-content: center;
     }
     body.editing .card-actions { display: flex; }
     .img-btn { padding: 5px 12px; font-size: 0.76rem; }
@@ -382,15 +537,22 @@
 </head>
 <body>
   <nav>
-    <div class="nav-logo editable" id="navLogo">HOANG SAN</div>
+    <div class="nav-logo editable" id="navLogo" onclick="showAll()">HOANG SAN</div>
     <div class="nav-links">
-      <a href="#gioi-thieu">Giới thiệu</a>
-      <a href="#su-kien">Sự kiện & Giải thưởng</a>
+      <a id="tab-home" class="active-tab" onclick="showAll()">Tổng quan</a>
+      <a id="tab-gia-dinh" onclick="openTab('gia-dinh')">Gia đình</a>
+      <a id="tab-khoanh-khac" onclick="openTab('khoanh-khac')">Khoảnh khắc</a>
+      <a id="tab-su-kien" onclick="openTab('su-kien')">Sự kiện & Giải thưởng</a>
       <button id="editToggle" onclick="toggleEdit()">✏️ Bật sửa trực tiếp</button>
     </div>
   </nav>
 
-  <!-- Thanh công cụ đã fix lỗi giữ vùng chọn khi đổi màu + 12 font -->
+  <!-- Thanh quay lại khi đang mở riêng 1 tag -->
+  <div class="back-bar">
+    <button onclick="showAll()">← Về trang tổng quan</button>
+  </div>
+
+  <!-- Thanh công cụ sửa trực tiếp -->
   <div class="style-toolbar">
     <button class="tb-btn" onmousedown="event.preventDefault(); exec('bold')"><b>B</b></button>
     <button class="tb-btn" onmousedown="event.preventDefault(); exec('italic')"><i>I</i></button>
@@ -435,15 +597,16 @@
     <button class="reset-btn" onclick="resetAll()">↺ Đặt lại</button>
   </div>
 
+  <!-- Hero 2 cột -->
   <section class="hero">
     <div>
       <div class="hero-eyebrow editable" id="heroEyebrow">✦ PERSONAL PORTFOLIO • 2026 ✦</div>
       <div class="hero-script editable" id="heroScript">Ngọc Ánh</div>
       <h1 class="hero-name editable" id="siteTitle">LY VU HOANG SAN</h1>
-      <p class="hero-bio editable" id="siteBio">Tên thật: Nguyễn Thị Ngọc Ánh • Sinh ngày 08/06/2006 • Quê Quảng Bình. Nơi lưu giữ hành trình, dấu ấn, kỷ niệm và những thành tựu của bản thân.</p>
+      <p class="hero-bio editable" id="siteBio">Tên thật: Nguyễn Thị Ngọc Ánh • Sinh ngày 08/06/2006 • Quê Quảng Bình. Nơi lưu giữ hành trình, gia đình, khoảnh khắc đáng nhớ và những thành tựu của bản thân.</p>
       <div class="hero-actions">
-        <button onclick="addCard()">+ Thêm sự kiện / giải thưởng</button>
-        <a href="#su-kien" style="text-decoration:none;"><button>Xem hành trình ↓</button></a>
+        <button onclick="openTab('su-kien')">Xem sự kiện & giải thưởng</button>
+        <button onclick="openTab('khoanh-khac')">Xem khoảnh khắc ↓</button>
       </div>
     </div>
     <div class="hero-frame">
@@ -454,13 +617,15 @@
     </div>
   </section>
 
+  <!-- Dải chữ chạy ngang -->
   <div class="marquee">
     <div class="marquee-track">
-      ✦ LY VU HOANG SAN ✦ HÀNH TRÌNH & THÀNH TỰU ✦ KỶ NIỆM & DẤU ẤN ✦ LY VU HOANG SAN ✦ HÀNH TRÌNH & THÀNH TỰU ✦ KỶ NIỆM & DẤU ẤN &nbsp;&nbsp;&nbsp;
-      ✦ LY VU HOANG SAN ✦ HÀNH TRÌNH & THÀNH TỰU ✦ KỶ NIỆM & DẤU ẤN ✦ LY VU HOANG SAN ✦ HÀNH TRÌNH & THÀNH TỰU ✦ KỶ NIỆM & DẤU ẤN
+      ✦ LY VU HOANG SAN ✦ GIA ĐÌNH & YÊU THƯƠNG ✦ KHOẢNH KHẮC ĐÁNG NHỚ ✦ HÀNH TRÌNH & THÀNH TỰU &nbsp;&nbsp;&nbsp;
+      ✦ LY VU HOANG SAN ✦ GIA ĐÌNH & YÊU THƯƠNG ✦ KHOẢNH KHẮC ĐÁNG NHỚ ✦ HÀNH TRÌNH & THÀNH TỰU
     </div>
   </div>
 
+  <!-- 4 ô điểm nhấn -->
   <section class="section" id="gioi-thieu">
     <div class="section-header">
       <div class="section-tag">Về bản thân</div>
@@ -474,17 +639,71 @@
     </div>
   </section>
 
+  <!-- MỤC GIA ĐÌNH -->
+  <section class="section" id="gia-dinh">
+    <div class="section-header">
+      <div class="section-tag">Nơi yêu thương bắt đầu</div>
+      <h2 class="section-title editable" id="familyTitle">GIA ĐÌNH CỦA TÔI</h2>
+    </div>
+    <div class="section-add-bar">
+      <button onclick="addFamilyMember()">+ Thêm thành viên gia đình</button>
+    </div>
+    <div class="family-grid" id="familyGrid">
+      <div class="family-card">
+        <div class="card-actions">
+          <button class="img-btn" onclick="triggerFamilyImg(this)">🖼️ Chọn ảnh</button>
+          <button class="delete-btn" onclick="this.closest('.family-card').remove(); saveData(); applyLimits();">Xóa</button>
+        </div>
+        <div class="family-photo-wrap">Chưa có ảnh</div>
+        <span class="family-role editable">Người thương nhất</span>
+        <h3 class="editable">Mẹ — Lý Thị Sương</h3>
+        <p class="editable">Luôn là điểm tựa ấm áp, dịu dàng và truyền động lực cho mình mỗi ngày.</p>
+      </div>
+    </div>
+    <div class="see-more-wrap">
+      <button class="see-more-btn" id="btnMoreFamily" onclick="openTab('gia-dinh')" style="display:none;"></button>
+    </div>
+  </section>
+
+  <!-- MỤC KHOẢNH KHẮC -->
+  <section class="section" id="khoanh-khac">
+    <div class="section-header">
+      <div class="section-tag">Album kỷ niệm</div>
+      <h2 class="section-title editable" id="momentsTitle">KHOẢNH KHẮC ĐÁNG NHỚ</h2>
+    </div>
+    <div class="section-add-bar">
+      <button onclick="document.getElementById('momentsInput').click()">🖼️ Thêm nhiều ảnh khoảnh khắc</button>
+    </div>
+    <div class="moments-grid" id="momentsGrid">
+      <div class="moment-card">
+        <div class="card-actions">
+          <button class="delete-btn" onclick="this.closest('.moment-card').remove(); saveData(); applyLimits();">Xóa ảnh</button>
+        </div>
+        <div class="moment-img-box">Chưa có ảnh<br>(Bật sửa để tải lên)</div>
+        <div class="moment-caption editable">Một ngày thật vui</div>
+        <span class="moment-date editable">2026</span>
+      </div>
+    </div>
+    <div class="see-more-wrap">
+      <button class="see-more-btn" id="btnMoreMoments" onclick="openTab('khoanh-khac')" style="display:none;"></button>
+    </div>
+  </section>
+
+  <!-- MỤC SỰ KIỆN & GIẢI THƯỞNG -->
   <section class="section" id="su-kien">
     <div class="section-header">
       <div class="section-tag">Bộ sưu tập</div>
       <h2 class="section-title editable" id="sectionTitle">SỰ KIỆN & GIẢI THƯỞNG</h2>
+    </div>
+    <div class="section-add-bar">
+      <button onclick="addCard()">+ Thêm sự kiện / giải thưởng</button>
     </div>
     <div class="grid" id="grid">
       <div class="card">
         <span class="card-index editable">01</span>
         <div class="card-actions">
           <button class="img-btn" onclick="triggerCardImg(this)">🖼️ Thêm nhiều ảnh</button>
-          <button class="delete-btn" onclick="this.closest('.card').remove(); saveData();">Xóa thẻ</button>
+          <button class="delete-btn" onclick="this.closest('.card').remove(); saveData(); applyLimits();">Xóa thẻ</button>
         </div>
         <div class="card-gallery"></div>
         <span class="date editable">2026</span>
@@ -492,18 +711,81 @@
         <p class="editable">Bấm "Bật sửa trực tiếp", bôi đen chữ để đổi màu/font tùy ý hoặc bấm "Thêm nhiều ảnh" để tải album kỷ niệm.</p>
       </div>
     </div>
+    <div class="see-more-wrap">
+      <button class="see-more-btn" id="btnMoreEvents" onclick="openTab('su-kien')" style="display:none;"></button>
+    </div>
   </section>
 
   <footer class="editable" id="siteFooter">© 2026 LY VU HOANG SAN — Hành trình & Thành tựu</footer>
+
   <input type="file" id="cardImgInput" accept="image/*" multiple style="display:none" onchange="handleCardImgChange(event)" />
+  <input type="file" id="familyImgInput" accept="image/*" style="display:none" onchange="handleFamilyImgChange(event)" />
+  <input type="file" id="momentsInput" accept="image/*" multiple style="display:none" onchange="handleMomentsUpload(event)" />
 
   <script>
     let editing = false;
     let activeCardForImg = null;
+    let activeFamilyCard = null;
     let savedRange = null;
+    let currentTab = 'all';
+    // Giữ nguyên kho lưu v8 để không mất bất kỳ nội dung nào bạn đã chỉnh!
     const STORAGE_KEY = 'san_portfolio_rose_v8';
 
-    // Lưu & khôi phục vùng bôi đen để chọn màu / font không bị mất chọn
+    // Giới hạn số thẻ hiện ở trang tổng quan cho gọn
+    const PREVIEW_LIMITS = {
+      familyGrid: { limit: 4, btnId: 'btnMoreFamily', label: 'thành viên gia đình' },
+      momentsGrid: { limit: 4, btnId: 'btnMoreMoments', label: 'khoảnh khắc' },
+      grid: { limit: 3, btnId: 'btnMoreEvents', label: 'sự kiện & giải thưởng' }
+    };
+
+    function openTab(tabId) {
+      currentTab = tabId;
+      document.body.classList.add('tab-mode');
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('tab-active'));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('tab-active');
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active-tab'));
+      const navLink = document.getElementById('tab-' + tabId);
+      if (navLink) navLink.classList.add('active-tab');
+      applyLimits();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showAll() {
+      currentTab = 'all';
+      document.body.classList.remove('tab-mode');
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('tab-active'));
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active-tab'));
+      document.getElementById('tab-home').classList.add('active-tab');
+      applyLimits();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applyLimits() {
+      Object.entries(PREVIEW_LIMITS).forEach(([gridId, cfg]) => {
+        const container = document.getElementById(gridId);
+        if (!container) return;
+        const items = Array.from(container.children);
+        const btn = document.getElementById(cfg.btnId);
+        const showFull = (currentTab !== 'all') || editing;
+        items.forEach((el, idx) => {
+          if (!showFull && idx >= cfg.limit) {
+            el.classList.add('hidden-preview');
+          } else {
+            el.classList.remove('hidden-preview');
+          }
+        });
+        if (btn) {
+          if (!showFull && items.length > cfg.limit) {
+            btn.style.display = 'inline-block';
+            btn.innerText = `Xem tất cả ${items.length} ${cfg.label} →`;
+          } else {
+            btn.style.display = 'none';
+          }
+        }
+      });
+    }
+
     function saveSelection() {
       const sel = window.getSelection();
       if (sel.rangeCount > 0) savedRange = sel.getRangeAt(0).cloneRange();
@@ -519,14 +801,12 @@
       document.execCommand(command, false, value);
       saveData();
     }
-
     function applyColor(color) {
       restoreSelection();
       document.execCommand('styleWithCSS', false, true);
       document.execCommand('foreColor', false, color);
       saveData();
     }
-
     function applyFont(fontName) {
       restoreSelection();
       document.execCommand('styleWithCSS', false, true);
@@ -541,6 +821,7 @@
       btn.classList.toggle('active', editing);
       btn.innerText = editing ? '✅ Lưu & Tắt sửa' : '✏️ Bật sửa trực tiếp';
       document.querySelectorAll('.editable').forEach(el => { el.contentEditable = editing; });
+      applyLimits();
       if (!editing) saveData();
     }
 
@@ -573,12 +854,65 @@
       saveData();
     }
 
+    function addFamilyMember() {
+      const grid = document.getElementById('familyGrid');
+      const card = document.createElement('div');
+      card.className = 'family-card';
+      card.innerHTML = `
+        <div class="card-actions">
+          <button class="img-btn" onclick="triggerFamilyImg(this)">🖼️ Chọn ảnh</button>
+          <button class="delete-btn" onclick="this.closest('.family-card').remove(); saveData(); applyLimits();">Xóa</button>
+        </div>
+        <div class="family-photo-wrap">Chưa có ảnh</div>
+        <span class="family-role editable" contenteditable="${editing}">Vai trò (Bố / Mẹ / Anh / Em)</span>
+        <h3 class="editable" contenteditable="${editing}">Tên thành viên</h3>
+        <p class="editable" contenteditable="${editing}">Một vài dòng yêu thương hoặc kỷ niệm đáng nhớ.</p>
+      `;
+      grid.appendChild(card);
+      applyLimits();
+      saveData();
+    }
+    function triggerFamilyImg(btn) {
+      activeFamilyCard = btn.closest('.family-card');
+      const input = document.getElementById('familyImgInput');
+      input.value = ''; input.click();
+    }
+    async function handleFamilyImgChange(event) {
+      const file = event.target.files[0];
+      if (!file || !activeFamilyCard) return;
+      const dataUrl = await compressImage(file, 500, 0.78);
+      activeFamilyCard.querySelector('.family-photo-wrap').innerHTML = `<img src="${dataUrl}" alt="Thành viên gia đình" />`;
+      saveData();
+    }
+
+    async function handleMomentsUpload(event) {
+      const files = Array.from(event.target.files);
+      if (!files.length) return;
+      const grid = document.getElementById('momentsGrid');
+      for (const file of files) {
+        const dataUrl = await compressImage(file, 750, 0.72);
+        const card = document.createElement('div');
+        card.className = 'moment-card';
+        card.innerHTML = `
+          <div class="card-actions">
+            <button class="delete-btn" onclick="this.closest('.moment-card').remove(); saveData(); applyLimits();">Xóa ảnh</button>
+          </div>
+          <div class="moment-img-box"><img src="${dataUrl}" alt="Khoảnh khắc" /></div>
+          <div class="moment-caption editable" contenteditable="${editing}">Ghi chú khoảnh khắc...</div>
+          <span class="moment-date editable" contenteditable="${editing}">2026</span>
+        `;
+        grid.prepend(card);
+      }
+      event.target.value = '';
+      applyLimits();
+      saveData();
+    }
+
     function triggerCardImg(btn) {
       activeCardForImg = btn.closest('.card');
       const input = document.getElementById('cardImgInput');
       input.value = ''; input.click();
     }
-
     async function handleCardImgChange(event) {
       const files = Array.from(event.target.files);
       if (!files.length || !activeCardForImg) return;
@@ -592,7 +926,6 @@
       }
       saveData();
     }
-
     function addCard() {
       const grid = document.getElementById('grid');
       const nextNum = String(grid.children.length + 1).padStart(2, '0');
@@ -602,7 +935,7 @@
         <span class="card-index editable" contenteditable="${editing}">${nextNum}</span>
         <div class="card-actions">
           <button class="img-btn" onclick="triggerCardImg(this)">🖼️ Thêm nhiều ảnh</button>
-          <button class="delete-btn" onclick="this.closest('.card').remove(); saveData();">Xóa thẻ</button>
+          <button class="delete-btn" onclick="this.closest('.card').remove(); saveData(); applyLimits();">Xóa thẻ</button>
         </div>
         <div class="card-gallery"></div>
         <span class="date editable" contenteditable="${editing}">Thời gian</span>
@@ -610,8 +943,8 @@
         <p class="editable" contenteditable="${editing}">Mô tả ngắn gọn về kỷ niệm hoặc thành tích này.</p>
       `;
       grid.appendChild(card);
+      applyLimits();
       saveData();
-      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     function saveData() {
@@ -626,6 +959,10 @@
           bio: document.getElementById('siteBio').innerHTML,
           aboutTitle: document.getElementById('aboutTitle').innerHTML,
           valuesGrid: document.getElementById('valuesGrid').innerHTML,
+          familyTitle: document.getElementById('familyTitle').innerHTML,
+          familyGrid: document.getElementById('familyGrid').innerHTML,
+          momentsTitle: document.getElementById('momentsTitle').innerHTML,
+          momentsGrid: document.getElementById('momentsGrid').innerHTML,
           sectionTitle: document.getElementById('sectionTitle').innerHTML,
           footer: document.getElementById('siteFooter').innerHTML,
           grid: document.getElementById('grid').innerHTML
@@ -638,18 +975,25 @@
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const d = JSON.parse(raw);
-        if (d.hasAvatar && d.avatar) {
-          const img = document.getElementById('avatarImg');
-          img.src = d.avatar; img.style.display = 'block';
-          document.getElementById('avatarPlaceholder').style.display = 'none';
+        if (raw) {
+          const d = JSON.parse(raw);
+          if (d.hasAvatar && d.avatar) {
+            const img = document.getElementById('avatarImg');
+            img.src = d.avatar; img.style.display = 'block';
+            document.getElementById('avatarPlaceholder').style.display = 'none';
+          }
+          const map = {
+            navLogo: 'navLogo', heroEyebrow: 'heroEyebrow', heroScript: 'heroScript',
+            siteTitle: 'title', siteBio: 'bio', aboutTitle: 'aboutTitle', valuesGrid: 'valuesGrid',
+            familyTitle: 'familyTitle', familyGrid: 'familyGrid', momentsTitle: 'momentsTitle',
+            momentsGrid: 'momentsGrid', sectionTitle: 'sectionTitle', siteFooter: 'footer', grid: 'grid'
+          };
+          Object.entries(map).forEach(([id, key]) => {
+            if (d[key]) document.getElementById(id).innerHTML = d[key];
+          });
         }
-        ['navLogo','heroEyebrow','heroScript','siteTitle','siteBio','aboutTitle','valuesGrid','sectionTitle','siteFooter','grid'].forEach(id => {
-          const key = id === 'siteTitle' ? 'title' : id === 'siteBio' ? 'bio' : id === 'siteFooter' ? 'footer' : id;
-          if (d[key]) document.getElementById(id).innerHTML = d[key];
-        });
       } catch (e) { localStorage.removeItem(STORAGE_KEY); }
+      applyLimits();
     }
 
     function resetAll() {
