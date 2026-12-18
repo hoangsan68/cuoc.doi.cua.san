@@ -94,7 +94,6 @@
       color: var(--muted);
     }
 
-    /* Thanh công cụ sửa trực tiếp */
     .style-toolbar {
       display: none;
       position: sticky;
@@ -150,7 +149,6 @@
       outline: none;
     }
 
-    /* Thanh quay lại khi đang xem riêng 1 tab */
     .back-bar {
       display: none;
       max-width: 1180px;
@@ -163,7 +161,6 @@
     body.tab-mode .section { display: none; margin-top: 30px; }
     body.tab-mode .section.tab-active { display: block; }
 
-    /* Hero 2 cột */
     .hero {
       max-width: 1180px;
       margin: 0 auto;
@@ -241,7 +238,6 @@
     }
     body.editing .upload-avatar-btn { display: inline-block; }
 
-    /* Marquee */
     .marquee {
       overflow: hidden;
       white-space: nowrap;
@@ -293,7 +289,6 @@
     }
     body.editing .section-add-bar { display: block; }
 
-    /* Nút Xem thêm / Thu gọn */
     .see-more-wrap {
       text-align: center;
       margin-top: 28px;
@@ -304,11 +299,8 @@
       letter-spacing: 1px;
       border-style: dashed;
     }
-
-    /* Ẩn các thẻ vượt giới hạn ở trang tổng quan */
     .hidden-preview { display: none !important; }
 
-    /* 4 ô điểm nhấn */
     .values-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -330,7 +322,6 @@
     .value-box h3 { color: var(--gold); margin-bottom: 6px; }
     .value-box p { font-size: 0.88rem; color: var(--muted); }
 
-    /* Mục Gia đình */
     .family-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -377,17 +368,9 @@
       margin-bottom: 6px;
       display: block;
     }
-    .family-card h3 {
-      color: var(--gold);
-      font-size: 1.15rem;
-      margin-bottom: 8px;
-    }
-    .family-card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
+    .family-card h3 { color: var(--gold); font-size: 1.15rem; margin-bottom: 8px; }
+    .family-card p { font-size: 0.88rem; color: var(--muted); }
 
-    /* Mục Khoảnh khắc */
     .moments-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -440,7 +423,6 @@
       letter-spacing: 1px;
     }
 
-    /* Mục Sự kiện & Giải thưởng */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -520,6 +502,48 @@
       padding: 2px 6px;
       border-radius: 4px;
     }
+
+    /* Phóng to ảnh toàn màn hình (Lightbox) */
+    img { cursor: zoom-in; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(5, 4, 5, 0.92);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid rgba(228, 154, 165, 0.45);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(20, 16, 19, 0.9);
+      border: 1px solid var(--rose);
+      color: var(--gold);
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: pointer;
+    }
+
     footer {
       text-align: center;
       padding: 32px 20px;
@@ -547,12 +571,10 @@
     </div>
   </nav>
 
-  <!-- Thanh quay lại khi đang mở riêng 1 tag -->
   <div class="back-bar">
     <button onclick="showAll()">← Về trang tổng quan</button>
   </div>
 
-  <!-- Thanh công cụ sửa trực tiếp -->
   <div class="style-toolbar">
     <button class="tb-btn" onmousedown="event.preventDefault(); exec('bold')"><b>B</b></button>
     <button class="tb-btn" onmousedown="event.preventDefault(); exec('italic')"><i>I</i></button>
@@ -597,7 +619,6 @@
     <button class="reset-btn" onclick="resetAll()">↺ Đặt lại</button>
   </div>
 
-  <!-- Hero 2 cột -->
   <section class="hero">
     <div>
       <div class="hero-eyebrow editable" id="heroEyebrow">✦ PERSONAL PORTFOLIO • 2026 ✦</div>
@@ -617,7 +638,6 @@
     </div>
   </section>
 
-  <!-- Dải chữ chạy ngang -->
   <div class="marquee">
     <div class="marquee-track">
       ✦ LY VU HOANG SAN ✦ GIA ĐÌNH & YÊU THƯƠNG ✦ KHOẢNH KHẮC ĐÁNG NHỚ ✦ HÀNH TRÌNH & THÀNH TỰU &nbsp;&nbsp;&nbsp;
@@ -625,7 +645,6 @@
     </div>
   </div>
 
-  <!-- 4 ô điểm nhấn -->
   <section class="section" id="gioi-thieu">
     <div class="section-header">
       <div class="section-tag">Về bản thân</div>
@@ -639,7 +658,6 @@
     </div>
   </section>
 
-  <!-- MỤC GIA ĐÌNH -->
   <section class="section" id="gia-dinh">
     <div class="section-header">
       <div class="section-tag">Nơi yêu thương bắt đầu</div>
@@ -665,7 +683,6 @@
     </div>
   </section>
 
-  <!-- MỤC KHOẢNH KHẮC -->
   <section class="section" id="khoanh-khac">
     <div class="section-header">
       <div class="section-tag">Album kỷ niệm</div>
@@ -689,7 +706,6 @@
     </div>
   </section>
 
-  <!-- MỤC SỰ KIỆN & GIẢI THƯỞNG -->
   <section class="section" id="su-kien">
     <div class="section-header">
       <div class="section-tag">Bộ sưu tập</div>
@@ -718,6 +734,12 @@
 
   <footer class="editable" id="siteFooter">© 2026 LY VU HOANG SAN — Hành trình & Thành tựu</footer>
 
+  <!-- Khung phóng to ảnh toàn màn hình -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox()" title="Đóng">×</button>
+    <img id="lightboxImg" src="" alt="Xem ảnh lớn" />
+  </div>
+
   <input type="file" id="cardImgInput" accept="image/*" multiple style="display:none" onchange="handleCardImgChange(event)" />
   <input type="file" id="familyImgInput" accept="image/*" style="display:none" onchange="handleFamilyImgChange(event)" />
   <input type="file" id="momentsInput" accept="image/*" multiple style="display:none" onchange="handleMomentsUpload(event)" />
@@ -728,10 +750,8 @@
     let activeFamilyCard = null;
     let savedRange = null;
     let currentTab = 'all';
-    // Giữ nguyên kho lưu v8 để không mất bất kỳ nội dung nào bạn đã chỉnh!
     const STORAGE_KEY = 'san_portfolio_rose_v8';
 
-    // Giới hạn số thẻ hiện ở trang tổng quan cho gọn
     const PREVIEW_LIMITS = {
       familyGrid: { limit: 4, btnId: 'btnMoreFamily', label: 'thành viên gia đình' },
       momentsGrid: { limit: 4, btnId: 'btnMoreMoments', label: 'khoảnh khắc' },
@@ -769,11 +789,8 @@
         const btn = document.getElementById(cfg.btnId);
         const showFull = (currentTab !== 'all') || editing;
         items.forEach((el, idx) => {
-          if (!showFull && idx >= cfg.limit) {
-            el.classList.add('hidden-preview');
-          } else {
-            el.classList.remove('hidden-preview');
-          }
+          if (!showFull && idx >= cfg.limit) el.classList.add('hidden-preview');
+          else el.classList.remove('hidden-preview');
         });
         if (btn) {
           if (!showFull && items.length > cfg.limit) {
@@ -1002,6 +1019,25 @@
         location.reload();
       }
     }
+
+    // Phóng to bất kỳ ảnh nào khi bấm vào (lúc không ở chế độ sửa)
+    document.addEventListener('click', function(e) {
+      if (e.target.tagName === 'IMG' && e.target.id !== 'lightboxImg' && !editing) {
+        const src = e.target.getAttribute('src');
+        if (!src) return;
+        document.getElementById('lightboxImg').src = src;
+        document.getElementById('lightbox').classList.add('open');
+      }
+    });
+    function closeLightbox(e) {
+      if (!e || e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+        document.getElementById('lightboxImg').src = '';
+      }
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
 
     loadData();
   </script>
