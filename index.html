@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LY VU HOANG SAN | Hành trình & Thành tựu</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@600;700&family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@600;700&family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #0b0b0f;
@@ -27,9 +27,48 @@
     }
     header {
       text-align: center;
-      padding: 80px 20px 50px;
+      padding: 60px 20px 40px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
+
+    /* Avatar */
+    .avatar-wrap {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      margin: 0 auto 20px;
+    }
+    .avatar-img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.3);
+      background: var(--card-bg);
+      display: none;
+    }
+    .avatar-placeholder {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 2px dashed var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--card-bg);
+      padding: 10px;
+    }
+    .upload-avatar-btn {
+      display: none;
+      margin-top: 8px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+    }
+    body.editing .upload-avatar-btn { display: inline-block; }
+
     h1 {
       font-family: var(--title-font);
       font-size: clamp(2rem, 5vw, 3.6rem);
@@ -61,12 +100,11 @@
       cursor: pointer;
       font-family: inherit;
       font-size: 0.9rem;
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
     }
     button:hover {
       background: var(--gold);
       color: #0b0b0f;
-      box-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
     }
     button.active {
       background: var(--pink);
@@ -75,258 +113,21 @@
       font-weight: 600;
     }
 
-    /* Thanh công cụ chỉnh màu & font */
+    /* Thanh công cụ giống Word */
     .style-toolbar {
       display: none;
-      max-width: 960px;
-      margin: 26px auto 0;
-      padding: 18px 22px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 16px;
-      gap: 18px;
+      position: sticky;
+      top: 10px;
+      z-index: 999;
+      max-width: 1020px;
+      margin: 22px auto 0;
+      padding: 14px 18px;
+      background: rgba(21, 21, 30, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      gap: 10px;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-    }
-    body.editing .style-toolbar {
-      display: flex;
-    }
-    .tool-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-      color: var(--text);
-    }
-    .tool-group input[type="color"] {
-      width: 34px;
-      height: 34px;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      cursor: pointer;
-    }
-    .tool-group select {
-      background: #1d1d29;
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    main {
-      max-width: 1050px;
-      margin: 50px auto;
-      padding: 0 20px 80px;
-    }
-    .section-title {
-      font-family: var(--title-font);
-      font-size: 1.6rem;
-      color: var(--gold);
-      text-align: center;
-      margin-bottom: 32px;
-      letter-spacing: 2px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 24px;
-    }
-    .card {
-      background: var(--card-bg);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      padding: 24px;
-      position: relative;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: var(--pink);
-    }
-    .date {
-      font-size: 0.8rem;
-      color: var(--pink);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-      display: block;
-    }
-    .card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 10px;
-      color: var(--text);
-    }
-    .card p {
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-    .delete-btn {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      padding: 4px 10px;
-      font-size: 0.75rem;
-      border-color: #ef4444;
-      color: #ef4444;
-      display: none;
-    }
-    body.editing .delete-btn { display: inline-block; }
-    body.editing [contenteditable="true"] {
-      outline: 1px dashed var(--gold);
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-    footer {
-      text-align: center;
-      padding: 24px;
-      color: var(--muted);
-      font-size: 0.85rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <h1 class="editable" id="siteTitle">LY VU HOANG SAN</h1>
-    <p class="bio editable" id="siteBio">Tên thật: Nguyễn Thị Ngọc Ánh • Sinh ngày 08/06/2006 • Quê Quảng Bình. Nơi lưu giữ hành trình, dấu ấn và những thành tựu của bản thân.</p>
-    <div class="controls">
-      <button id="editToggle" onclick="toggleEdit()">✏️ Bật sửa trực tiếp</button>
-      <button onclick="addCard()">+ Thêm sự kiện / giải thưởng</button>
-    </div>
-
-    <!-- Thanh công cụ đổi màu & font chữ (tự hiện khi bật chế độ sửa) -->
-    <div class="style-toolbar">
-      <label class="tool-group">
-        Nền: <input type="color" id="pickBg" value="#0b0b0f" oninput="updateStyle('--bg', this.value)">
-      </label>
-      <label class="tool-group">
-        Màu thẻ: <input type="color" id="pickCard" value="#15151e" oninput="updateStyle('--card-bg', this.value)">
-      </label>
-      <label class="tool-group">
-        Nhấn 1: <input type="color" id="pickGold" value="#d4af37" oninput="updateStyle('--gold', this.value)">
-      </label>
-      <label class="tool-group">
-        Nhấn 2: <input type="color" id="pickPink" value="#e899a8" oninput="updateStyle('--pink', this.value)">
-      </label>
-      <label class="tool-group">
-        Màu chữ: <input type="color" id="pickText" value="#f3f3f6" oninput="updateStyle('--text', this.value)">
-      </label>
-      <label class="tool-group">
-        Font tiêu đề:
-        <select id="pickTitleFont" onchange="updateStyle('--title-font', this.value)">
-          <option value="'Cinzel', serif">Cinzel (Sang trọng)</option>
-          <option value="'Playfair Display', serif">Playfair Display (Cổ điển)</option>
-          <option value="'Dancing Script', cursive">Dancing Script (Viết tay)</option>
-          <option value="'Cormorant Garamond', serif">Cormorant (Thanh lịch)</option>
-          <option value="'Montserrat', sans-serif">Montserrat (Hiện đại)</option>
-        </select>
-      </label>
-      <label class="tool-group">
-        Font chữ thường:
-        <select id="pickBodyFont" onchange="updateStyle('--body-font', this.value)">
-          <option value="'Montserrat', sans-serif">Montserrat</option>
-          <option value="'Roboto', sans-serif">Roboto</option>
-          <option value="'Cormorant Garamond', serif">Cormorant Garamond</option>
-          <option value="'Playfair Display', serif">Playfair Display</option>
-        </select>
-      </label>
-    </div>
-  </header>
-
-  <main>
-    <h2 class="section-title editable" id="sectionTitle">SỰ KIỆN & GIẢI THƯỞNG</h2>
-    <div class="grid" id="grid">
-      <div class="card">
-        <button class="delete-btn" onclick="this.parentElement.remove(); saveData();">Xóa</button>
-        <span class="date editable">2026</span>
-        <h3 class="editable">Cột mốc đáng nhớ</h3>
-        <p class="editable">Bấm nút "Bật sửa trực tiếp" ở trên để gõ nội dung giải thưởng hoặc sự kiện của bạn vào đây.</p>
-      </div>
-    </div>
-  </main>
-
-  <footer class="editable" id="siteFooter">© 2026 LY VU HOANG SAN — Hành trình & Thành tựu</footer>
-
-  <script>
-    let editing = false;
-
-    function updateStyle(varName, value) {
-      document.documentElement.style.setProperty(varName, value);
-      saveData();
-    }
-
-    function toggleEdit() {
-      editing = !editing;
-      document.body.classList.toggle('editing', editing);
-      const btn = document.getElementById('editToggle');
-      btn.classList.toggle('active', editing);
-      btn.innerText = editing ? '✅ Lưu & Tắt sửa' : '✏️ Bật sửa trực tiếp';
-      document.querySelectorAll('.editable').forEach(el => el.contentEditable = editing);
-      if (!editing) saveData();
-    }
-
-    function addCard() {
-      const grid = document.getElementById('grid');
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.innerHTML = `
-        <button class="delete-btn" onclick="this.parentElement.remove(); saveData();">Xóa</button>
-        <span class="date editable" contenteditable="${editing}">Thời gian</span>
-        <h3 class="editable" contenteditable="${editing}">Tên sự kiện / giải thưởng</h3>
-        <p class="editable" contenteditable="${editing}">Mô tả ngắn gọn về kỷ niệm hoặc thành tích này.</p>
-      `;
-      grid.prepend(card);
-      saveData();
-    }
-
-    function saveData() {
-      const data = {
-        title: document.getElementById('siteTitle').innerHTML,
-        bio: document.getElementById('siteBio').innerHTML,
-        sectionTitle: document.getElementById('sectionTitle').innerHTML,
-        footer: document.getElementById('siteFooter').innerHTML,
-        grid: document.getElementById('grid').innerHTML,
-        styles: {
-          '--bg': getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(),
-          '--card-bg': getComputedStyle(document.documentElement).getPropertyValue('--card-bg').trim(),
-          '--gold': getComputedStyle(document.documentElement).getPropertyValue('--gold').trim(),
-          '--pink': getComputedStyle(document.documentElement).getPropertyValue('--pink').trim(),
-          '--text': getComputedStyle(document.documentElement).getPropertyValue('--text').trim(),
-          '--title-font': document.getElementById('pickTitleFont').value,
-          '--body-font': document.getElementById('pickBodyFont').value
-        }
-      };
-      localStorage.setItem('san_portfolio_v2', JSON.stringify(data));
-    }
-
-    function loadData() {
-      const raw = localStorage.getItem('san_portfolio_v2');
-      if (!raw) return;
-      const data = JSON.parse(raw);
-      if (data.title) document.getElementById('siteTitle').innerHTML = data.title;
-      if (data.bio) document.getElementById('siteBio').innerHTML = data.bio;
-      if (data.sectionTitle) document.getElementById('sectionTitle').innerHTML = data.sectionTitle;
-      if (data.footer) document.getElementById('siteFooter').innerHTML = data.footer;
-      if (data.grid) document.getElementById('grid').innerHTML = data.grid;
-      if (data.styles) {
-        Object.entries(data.styles).forEach(([k, v]) => {
-          document.documentElement.style.setProperty(k, v);
-        });
-        document.getElementById('pickBg').value = data.styles['--bg'] || '#0b0b0f';
-        document.getElementById('pickCard').value = data.styles['--card-bg'] || '#15151e';
-        document.getElementById('pickGold').value = data.styles['--gold'] || '#d4af37';
-        document.getElementById('pickPink').value = data.styles['--pink'] || '#e899a8';
-        document.getElementById('pickText').value = data.styles['--text'] || '#f3f3f6';
-        document.getElementById('pickTitleFont').value = data.styles['--title-font'] || "'Cinzel', serif";
-        document.getElementById('pickBodyFont').value = data.styles['--body-font'] || "'Montserrat', sans-serif";
-      }
-    }
-
-    loadData();
-  </script>
-</body>
-</html>
+      box-shadow
